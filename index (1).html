@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krishak Mitra</title>
+<style>
+:root{--bg:#f6f3ea;--card:#fff;--ink:#26231c;--mut:#6f695b;--line:#e3ddcd;--ok:#2f7d46;--bad:#b83a2b;--acc:#8a5a14}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:16px}
+h1{margin:0;font-size:1.5rem}h2{font-size:1.05rem;margin:24px 0 8px}
+p{color:var(--mut);margin:4px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:8px;padding:12px}
+.card.bad{border:2px solid #8e1f14;background:#c62f20;color:#fff}
+.card.bad polyline{stroke:#fff}
+input.bad{border:2px solid #c62f20;background:#f8c9c3;color:#26231c}
+.val{font-size:2rem;font-weight:700}
+.card.bad .status{font-weight:700}
+svg{width:100%;height:50px}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px;text-align:left}
+td input{width:90px}
+#log{background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:240px;overflow:auto;margin:0;padding:8px 8px 8px 28px}
+pre{background:#26231c;color:#e9e4d4;padding:12px;border-radius:8px;overflow:auto}
+#toast{position:fixed;right:16px;bottom:16px;max-width:320px;display:grid;gap:8px}
+#toast div{background:var(--bad);color:#fff;padding:10px 14px;border-radius:8px}
+#mascot{margin:12px 0;padding:8px;border-radius:16px;transition:background .4s}
+#mascot svg{width:100%;height:260px;display:block}
+#mascot.ok{background:#e3f6e6}
+#mascot.bad{background:#fbd3cd}
+#mascot.ok svg{filter:drop-shadow(0 0 10px #12b84a)}
+#mascot.bad svg{filter:drop-shadow(0 0 12px #e0140a);animation:glow 1s infinite alternate}
+@keyframes glow{from{opacity:.75}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#mascot.bad svg{animation:none}}
+.day{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🌾 Krishak Mitra</h1>
+<div id="mascot" class="ok" aria-hidden="true"><svg viewBox="0 10 220 230" aria-hidden="true"><g stroke="#4a9a3a" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M106 200Q73 168 40 165"/><path d="M79.6 179.3l-13.9 1.4"/><path d="M79.6 179.3l-5.1 -13.1"/><path d="M69.7 173.8l-13.7 2.7"/><path d="M69.7 173.8l-6.3 -12.5"/><path d="M59.8 169.6l-13.4 4.2"/><path d="M59.8 169.6l-7.6 -11.8"/><path d="M49.9 166.7l-12.8 5.7"/><path d="M49.9 166.7l-8.9 -10.8"/><path d="M40.0 165.0l-12.0 7.2"/><path d="M40.0 165.0l-10.2 -9.6"/><path d="M114 200Q147 168 180 165"/><path d="M140.4 179.3l5.1 -13.1"/><path d="M140.4 179.3l13.9 1.4"/><path d="M150.3 173.8l6.3 -12.5"/><path d="M150.3 173.8l13.7 2.7"/><path d="M160.2 169.6l7.6 -11.8"/><path d="M160.2 169.6l13.4 4.2"/><path d="M170.1 166.7l8.9 -10.8"/><path d="M170.1 166.7l12.8 5.7"/><path d="M180.0 165.0l10.2 -9.6"/><path d="M180.0 165.0l12.0 7.2"/><path d="M100 175Q72 138 45 128"/><path d="M78.0 149.5l-13.9 -1.6"/><path d="M78.0 149.5l-2.2 -13.8"/><path d="M69.8 142.2l-14.0 -0.4"/><path d="M69.8 142.2l-3.4 -13.6"/><path d="M61.5 136.2l-14.0 1.0"/><path d="M61.5 136.2l-4.7 -13.2"/><path d="M53.2 131.5l-13.8 2.6"/><path d="M53.2 131.5l-6.2 -12.6"/><path d="M45.0 128.0l-13.3 4.4"/><path d="M45.0 128.0l-7.8 -11.6"/><path d="M120 172Q149 140 178 135"/><path d="M143.2 150.5l4.0 -13.4"/><path d="M143.2 150.5l14.0 0.2"/><path d="M151.9 144.7l5.3 -13.0"/><path d="M151.9 144.7l13.9 1.6"/><path d="M160.6 140.2l6.7 -12.3"/><path d="M160.6 140.2l13.6 3.2"/><path d="M169.3 137.0l8.2 -11.3"/><path d="M169.3 137.0l13.1 4.9"/><path d="M178.0 135.0l9.7 -10.1"/><path d="M178.0 135.0l12.3 6.7"/><path d="M108 160Q93 112 78 92"/><path d="M96.0 126.1l-12.1 -7.1"/><path d="M96.0 126.1l3.6 -13.5"/><path d="M91.5 115.7l-12.4 -6.6"/><path d="M91.5 115.7l3.0 -13.7"/><path d="M87.0 106.5l-12.7 -5.9"/><path d="M87.0 106.5l2.3 -13.8"/><path d="M82.5 98.6l-13.1 -5.0"/><path d="M82.5 98.6l1.3 -13.9"/><path d="M78.0 92.0l-13.5 -3.8"/><path d="M78.0 92.0l0.1 -14.0"/><path d="M114 150Q130 105 146 88"/><path d="M126.8 118.5l-2.9 -13.7"/><path d="M126.8 118.5l12.4 -6.4"/><path d="M131.6 109.0l-2.2 -13.8"/><path d="M131.6 109.0l12.8 -5.8"/><path d="M136.4 100.7l-1.2 -13.9"/><path d="M136.4 100.7l13.1 -4.9"/><path d="M141.2 93.7l-0.0 -14.0"/><path d="M141.2 93.7l13.5 -3.8"/><path d="M146.0 88.0l1.5 -13.9"/><path d="M146.0 88.0l13.8 -2.3"/><path d="M108 208Q83 190 58 200"/><path d="M88.0 198.1l-13.0 5.3"/><path d="M88.0 198.1l-8.5 -11.1"/><path d="M80.5 196.7l-12.0 7.3"/><path d="M80.5 196.7l-10.2 -9.6"/><path d="M73.0 196.5l-10.6 9.2"/><path d="M73.0 196.5l-11.7 -7.7"/><path d="M65.5 197.6l-8.9 10.8"/><path d="M65.5 197.6l-12.8 -5.7"/><path d="M58.0 200.0l-7.2 12.0"/><path d="M58.0 200.0l-13.5 -3.7"/><path d="M112 208Q137 190 162 200"/><path d="M132.0 198.1l8.5 -11.1"/><path d="M132.0 198.1l13.0 5.3"/><path d="M139.5 196.7l10.2 -9.6"/><path d="M139.5 196.7l12.0 7.3"/><path d="M147.0 196.5l11.7 -7.7"/><path d="M147.0 196.5l10.6 9.2"/><path d="M154.5 197.6l12.8 -5.7"/><path d="M154.5 197.6l8.9 10.8"/><path d="M162.0 200.0l13.5 -3.7"/><path d="M162.0 200.0l7.2 12.0"/></g><g stroke="#3f8f35" fill="none" stroke-linecap="round"><path stroke-width="4" d="M110 205Q86 160 62 72"/><path stroke-width="4" d="M110 205Q109 160 108 42"/><path stroke-width="4" d="M110 205Q130 160 150 68"/><path stroke-width="4" d="M110 205Q110 160 110 88"/><path stroke-width="4" d="M110 205Q141 160 172 112"/><path stroke-width="4" d="M110 205Q88 160 66 122"/><path stroke-width="4" d="M110 205Q119 160 128 132"/></g><path stroke="#3f8f35" stroke-width="2" fill="none" d="M46 62L62 76L78 62M62 58v18"/><circle cx="46" cy="62" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="54" cy="57" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="62" cy="60" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="70" cy="56" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="78" cy="62" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="57" cy="64" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="69" cy="64" r="5" fill="#fff" stroke="#b9b49f"/><path stroke="#3f8f35" stroke-width="2" fill="none" d="M92 32L108 46L124 32M108 28v18"/><circle cx="92" cy="32" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="100" cy="27" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="108" cy="30" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="116" cy="26" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="124" cy="32" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="103" cy="34" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="115" cy="34" r="5" fill="#fff" stroke="#b9b49f"/><path stroke="#3f8f35" stroke-width="2" fill="none" d="M134 58L150 72L166 58M150 54v18"/><circle cx="134" cy="58" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="142" cy="53" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="150" cy="56" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="158" cy="52" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="166" cy="58" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="145" cy="60" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="157" cy="60" r="5" fill="#fff" stroke="#b9b49f"/><path stroke="#3f8f35" stroke-width="2" fill="none" d="M94 78L110 92L126 78M110 74v18"/><circle cx="94" cy="78" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="102" cy="73" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="110" cy="76" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="118" cy="72" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="126" cy="78" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="105" cy="80" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="117" cy="80" r="5" fill="#fff" stroke="#b9b49f"/><path stroke="#3f8f35" stroke-width="2" fill="none" d="M156 102L172 116L188 102M172 98v18"/><circle cx="156" cy="102" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="164" cy="97" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="172" cy="100" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="180" cy="96" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="188" cy="102" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="167" cy="104" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="179" cy="104" r="5" fill="#fff" stroke="#b9b49f"/><path stroke="#3f8f35" stroke-width="2" fill="none" d="M50 112L66 126L82 112M66 108v18"/><circle cx="50" cy="112" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="58" cy="107" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="66" cy="110" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="74" cy="106" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="82" cy="112" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="61" cy="114" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="73" cy="114" r="5" fill="#fff" stroke="#b9b49f"/><path stroke="#3f8f35" stroke-width="2" fill="none" d="M112 122L128 136L144 122M128 118v18"/><circle cx="112" cy="122" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="120" cy="117" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="128" cy="120" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="136" cy="116" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="144" cy="122" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="123" cy="124" r="5" fill="#fff" stroke="#b9b49f"/><circle cx="135" cy="124" r="5" fill="#fff" stroke="#b9b49f"/><ellipse cx="110" cy="214" rx="85" ry="17" fill="#7a4f2e"/></svg></div>
+<p>Cumin field monitoring, Rajasthan. <strong>Simulated ESP32 data, no real hardware.</strong></p>
+<div class="bar">
+  <button type="button" id="connect">🔌 Connect ESP32</button>
+  <button id="pause">Pause</button>
+  <select id="scenario" aria-label="Scenario">
+    <option value="normal">Normal day</option>
+    <option value="heat">Heat wave</option>
+    <option value="frost">Cold night</option>
+    <option value="dry">Dry soil</option>
+    <option value="wet">Over-irrigation / humid</option>
+    <option value="alkaline">Alkaline soil</option>
+    <option value="saline">High salinity</option>
+    <option value="manual">Manual entry</option>
+  </select>
+  <button id="notify">Enable browser notifications</button>
+</div>
+<p id="conn" role="status"></p>
+<div class="grid" id="cards"></div>
+
+<h2>Live weather forecast</h2>
+<div class="bar"><select id="district" aria-label="District">
+  <option value="26.24,73.02">Jodhpur</option><option value="25.75,71.39">Barmer</option>
+  <option value="25.35,72.62">Jalore</option><option value="27.20,73.73">Nagaur</option>
+  <option value="26.92,70.91">Jaisalmer</option><option value="25.77,73.32">Pali</option>
+</select><button type="button" id="refresh">Refresh</button></div>
+<p id="wxNow" role="status"></p>
+<div class="grid" id="wxDays"></div>
+<p><small>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Forecast values do not change the sensor readings above.</small></p>
+
+<h2>Enter readings manually</h2>
+<p>Fill in any or all values. Blank fields keep their current reading. Simulation stops until you pick another scenario.</p>
+<div id="manual" class="bar"></div>
+
+<h2>Alert cutoffs</h2>
+<table><thead><tr><th>Parameter</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody id="limits"></tbody></table>
+
+<div class="bar"><button type="button" id="reset">↺ Reset to default</button></div>
+
+<h2>Alert history</h2>
+<ul id="log"></ul>
+
+<h2>Latest ESP32 payload (simulated)</h2>
+<pre id="payload"></pre>
+</main>
+<div id="toast" role="alert"></div>
+
+<script>
+const SENSORS = [
+  {k:'moisture', name:'Soil moisture', unit:'%',  min:10, max:25,  base:18,  step:1.2,  lo:0, hi:100},
+  {k:'ph',       name:'Soil pH',       unit:'',   min:7,max:8, base:7.5, step:0.05, lo:0, hi:14},
+  {k:'salinity', name:'Soil salinity', unit:' dS/m', min:0.5, max:2, base:1.2, step:0.08, lo:0, hi:10},
+  {k:'soilTemp', name:'Soil temperature', unit:'°C', min:14, max:30, base:22, step:0.4, lo:-5, hi:60},
+  {k:'airTemp',  name:'Air temperature',  unit:'°C', min:15, max:30, base:23, step:0.6, lo:-5, hi:55},
+  {k:'humidity', name:'Air humidity',  unit:'%',  min:40, max:55,  base:47,  step:1.5,  lo:0, hi:100}
+];
+const SCENARIOS = {
+  normal:{}, heat:{airTemp:38,soilTemp:34,humidity:15,moisture:22},
+  frost:{airTemp:4,soilTemp:9}, dry:{moisture:5},
+  wet:{moisture:62,humidity:82}, alkaline:{ph:8.9}, saline:{salinity:3.2}
+};
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('jeeraLimits2')) || {}; } catch { return {}; } },
+  set(v){ try { localStorage.setItem('jeeraLimits2', JSON.stringify(v)); } catch {} }
+};
+const DEFAULTS = Object.fromEntries(SENSORS.map(s => [s.k, {min:s.min, max:s.max}]));
+const saved = store.get();
+const state = {};
+let running = true;
+
+for (const s of SENSORS) {
+  Object.assign(s, saved[s.k]);
+  state[s.k] = {value:s.base, history:[], status:'ok'};
+
+  $('cards').insertAdjacentHTML('beforeend',
+    `<div class="card" id="c-${s.k}"><div>${s.name}</div><div class="val"></div><div class="status"></div>
+     <svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#8a5a14" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>`);
+
+  $('limits').insertAdjacentHTML('beforeend',
+    `<tr><td>${s.name} ${s.unit}</td>
+     <td><input type="number" step="0.1" data-k="${s.k}" data-b="min" value="${s.min}" aria-label="${s.name} minimum"></td>
+     <td><input type="number" step="0.1" data-k="${s.k}" data-b="max" value="${s.max}" aria-label="${s.name} maximum"></td></tr>`);
+}
+
+for (const s of SENSORS) {
+  $('manual').insertAdjacentHTML('beforeend',
+    `<label>${s.name} ${s.unit}<br><input type="number" step="any" id="m-${s.k}"></label>`);
+}
+$('manual').insertAdjacentHTML('beforeend', '<button type="button" id="check">Check readings</button>');
+function checkManual() {
+  $('scenario').value = 'manual';
+  const data = {};
+  for (const s of SENSORS) {
+    const v = parseFloat($('m-' + s.k).value);
+    data[s.k] = Number.isNaN(v) ? state[s.k].value : v;
+  }
+  tick(data);
+  for (const s of SENSORS) {
+    const v = data[s.k];
+    $('m-' + s.k).classList.toggle('bad', v < s.min || v > s.max);
+  }
+}
+$('check').onclick = checkManual;
+$('manual').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') checkManual(); });
+
+$('limits').addEventListener('change', e => {
+  const s = SENSORS.find(x => x.k === e.target.dataset.k);
+  const b = e.target.dataset.b;
+  const v = parseFloat(e.target.value);
+  const valid = !Number.isNaN(v) && (b === 'min' ? v < s.max : v > s.min);
+  if (!valid) { e.target.value = s[b]; return; }
+  s[b] = v;
+  const all = {};
+  SENSORS.forEach(x => all[x.k] = {min:x.min, max:x.max});
+  store.set(all);
+  recheck();
+});
+
+$('reset').onclick = () => {
+  for (const s of SENSORS) {
+    Object.assign(s, DEFAULTS[s.k]);
+    for (const b of ['min', 'max']) document.querySelector(`input[data-k="${s.k}"][data-b="${b}"]`).value = s[b];
+  }
+  store.set(DEFAULTS);
+  recheck();
+};
+
+// Re-evaluate the readings on screen after cutoffs change.
+function recheck() {
+  tick(Object.fromEntries(SENSORS.map(s => [s.k, state[s.k].value])), true);
+}
+
+// Replace this function with a fetch() to real ESP32 data later.
+function readSensors() {
+  const target = SCENARIOS[$('scenario').value];
+  const out = {};
+  for (const s of SENSORS) {
+    const prev = state[s.k].value;
+    const goal = target[s.k] ?? s.base;
+    const next = prev + (goal - prev) * 0.2 + (Math.random() - 0.5) * s.step;
+    out[s.k] = +Math.min(s.hi, Math.max(s.lo, next)).toFixed(2);
+  }
+  return out;
+}
+
+function sendAlert(msg) {
+  const li = document.createElement('li');
+  li.textContent = `${new Date().toLocaleTimeString()}: ${msg}`;
+  $('log').prepend(li);
+  while ($('log').children.length > 100) $('log').lastChild.remove();
+
+  const t = document.createElement('div');
+  t.textContent = msg;
+  $('toast').append(t);
+  setTimeout(() => t.remove(), 5000);
+
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification('Krishak Mitra alert', {body:msg}); } catch {}
+  }
+}
+
+function tick(manual, isRecheck) {
+  const data = manual || readSensors();
+  for (const s of SENSORS) {
+    const st = state[s.k], v = data[s.k];
+    st.value = v;
+    st.history = [...st.history, v].slice(-40);
+    const status = v < s.min ? 'low' : v > s.max ? 'high' : 'ok';
+
+    // Alert only when the status changes, so the farmer is not flooded.
+    if (((manual && !isRecheck) || status !== st.status) && status !== 'ok') {
+      sendAlert(`${s.name} too ${status}: ${v}${s.unit} (cutoff ${status === 'low' ? s.min : s.max}${s.unit})`);
+    }
+    st.status = status;
+
+    const card = $('c-' + s.k);
+    card.classList.toggle('bad', status !== 'ok');
+    card.querySelector('.val').textContent = +v.toFixed(2) + s.unit;
+    card.querySelector('.status').textContent = status === 'ok' ? 'Normal' : '⚠ Too ' + status;
+
+    const min = Math.min(...st.history), range = (Math.max(...st.history) - min) || 1;
+    card.querySelector('polyline').setAttribute('points',
+      st.history.map((y, i) => `${i * 100 / 39},${28 - (y - min) / range * 26}`).join(' '));
+  }
+  const wrong = SENSORS.filter(s => state[s.k].status !== 'ok').map(s => s.name);
+  $('mascot').className = wrong.length ? 'bad' : 'ok';
+  $('payload').textContent = JSON.stringify({device: $('scenario').value === 'manual' ? 'MANUAL-ENTRY' : 'ESP32-SIM-01', timestamp:new Date().toISOString(), readings:data}, null, 2);
+}
+
+$('connect').onclick = () => {
+  const btn = $('connect');
+  btn.disabled = true;
+  $('conn').style.color = '';
+  $('conn').textContent = 'Searching for ESP32 on Wi-Fi…';
+  setTimeout(() => {
+    btn.disabled = false;
+    $('conn').style.color = 'var(--bad)';
+    $('conn').textContent = '❌ No ESP32 connected to Wi-Fi. Showing simulated data.';
+  }, 2000);
+};
+$('pause').onclick = () => { running = !running; $('pause').textContent = running ? 'Pause' : 'Resume'; };
+$('notify').onclick = async () => {
+  if (!('Notification' in window)) { $('notify').textContent = 'Notifications not supported'; return; }
+  const p = await Notification.requestPermission();
+  $('notify').textContent = p === 'granted' ? 'Notifications on' : 'Notifications blocked';
+};
+
+let wxRequest = 0;
+async function loadWeather() {
+  const id = ++wxRequest;
+  const [lat, lon] = $('district').value.split(',');
+  $('wxNow').textContent = 'Loading forecast…';
+  $('wxDays').textContent = '';
+  try {
+    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+      '&current=temperature_2m,relative_humidity_2m,wind_speed_10m' +
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5', {signal: AbortSignal.timeout?.(15000)});
+    if (!res.ok) throw new Error('server replied ' + res.status);
+    const {current: c, daily: d} = await res.json();
+    if (id !== wxRequest) return;
+    $('wxNow').textContent = `Now: ${c.temperature_2m}°C, humidity ${c.relative_humidity_2m}%, wind ${c.wind_speed_10m} km/h`;
+    d.time.forEach((day, i) => {
+      const box = document.createElement('div');
+      box.className = 'day';
+      const label = new Date(day + 'T12:00').toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'});
+      box.textContent = `${label}: ${d.temperature_2m_min[i]} to ${d.temperature_2m_max[i]}°C, rain chance ${d.precipitation_probability_max[i] ?? '–'}%`;
+      $('wxDays').append(box);
+    });
+  } catch (err) {
+    if (id === wxRequest) $('wxNow').textContent = `Could not load the forecast (${err.message}). Open the deployed link or this file in Chrome with internet on, then press Refresh.`;
+  }
+}
+$('district').onchange = loadWeather;
+$('refresh').onclick = loadWeather;
+loadWeather();
+setInterval(loadWeather, 30 * 60 * 1000);
+
+tick();
+setInterval(() => running && $('scenario').value !== 'manual' && tick(), 2000);
+</script>
+</body>
+</html>
