@@ -116,6 +116,7 @@ nav button[aria-pressed="true"]{background:#2f7d46;border-color:#2f7d46;color:#f
 
 <h2>Alert history</h2>
 <ul id="log"></ul>
+<div class="bar"><button type="button" id="clearData">Clear saved data</button></div>
 
 <h2>Latest ESP32 payload (simulated)</h2>
 <pre id="payload"></pre>
@@ -184,6 +185,9 @@ const DEFAULTS = Object.fromEntries(SENSORS.map(s => [s.k, {min:s.min, max:s.max
 const saved = store.get();
 const state = {};
 let running = true;
+let restoring = false;
+const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+const load = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 
 for (const s of SENSORS) {
   Object.assign(s, saved[s.k]);
@@ -262,9 +266,11 @@ function readSensors() {
 
 function sendAlert(msg) {
   const li = document.createElement('li');
-  li.textContent = `${new Date().toLocaleTimeString()}: ${msg}`;
+  if (restoring) return;
+  li.textContent = `${new Date().toLocaleString('en-IN')}: ${msg}`;
   $('log').prepend(li);
   while ($('log').children.length > 100) $('log').lastChild.remove();
+  save('krishakLog', [...$('log').children].map(x => x.textContent));
 
   const t = document.createElement('div');
   t.textContent = msg;
@@ -387,6 +393,38 @@ $('notify').onclick = async () => {
   $('notify').textContent = p === 'granted' ? 'Notifications on' : 'Notifications blocked';
 };
 
+// Remember the user's entries and choices between visits.
+function saveSession() {
+  save('krishakSession', {
+    scenario: $('scenario').value,
+    district: $('district').value,
+    page: document.querySelector('nav button[aria-pressed="true"]').dataset.page,
+    manual: Object.fromEntries(SENSORS.map(s => [s.k, $('m-' + s.k).value])),
+    readings: Object.fromEntries(SENSORS.map(s => [s.k, state[s.k].value]))
+  });
+}
+for (const type of ['input', 'change', 'click']) document.addEventListener(type, saveSession);
+
+for (const text of load('krishakLog') || []) {
+  const li = document.createElement('li');
+  li.textContent = text;
+  $('log').append(li);
+}
+const session = load('krishakSession');
+if (session) {
+  $('scenario').value = session.scenario;
+  $('district').value = session.district;
+  document.querySelector(`nav button[data-page="${session.page}"]`)?.click();
+  for (const s of SENSORS) $('m-' + s.k).value = session.manual?.[s.k] ?? '';
+  for (const s of SENSORS) state[s.k].value = session.readings?.[s.k] ?? s.base;
+}
+$('clearData').onclick = e => {
+  e.stopPropagation(); // do not save the session again
+  if (!confirm('Delete all saved cutoffs, entries, table edits and alert history?')) return;
+  try { ['jeeraLimits2', 'krishakParts', 'krishakLog', 'krishakSession'].forEach(k => localStorage.removeItem(k)); } catch {}
+  location.reload();
+};
+
 let wxRequest = 0;
 async function loadWeather() {
   const id = ++wxRequest;
@@ -417,7 +455,15 @@ $('refresh').onclick = loadWeather;
 loadWeather();
 setInterval(loadWeather, 30 * 60 * 1000);
 
-tick();
+if ($('scenario').value === 'manual') {
+  restoring = true; // show the saved readings without repeating old alerts
+  tick(Object.fromEntries(SENSORS.map(s => [s.k, state[s.k].value])), true);
+  restoring = false;
+  for (const s of SENSORS) {
+    const v = parseFloat($('m-' + s.k).value);
+    $('m-' + s.k).classList.toggle('bad', v < s.min || v > s.max);
+  }
+} else tick();
 setInterval(() => running && $('scenario').value !== 'manual' && tick(), 2000);
 </script>
 </body>
